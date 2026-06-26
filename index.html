@@ -4,82 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kamil Socha - portfolio</title>
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sue+Mono&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="favicon.ico">
 </head>
 
 <body>
-
+<main>
+    <div id="page-message" class="page-message" role="status" aria-live="polite"></div>
+    <div class="top-controls">
+        <div class="language-switcher">
+            <label id="language-label" for="language-select" class="visually-hidden">Language</label>
+            <select id="language-select" name="language">
+                <option value="en">EN</option>
+                <option value="pl">PL</option>
+            </select>
+        </div>
+    </div>
 <header>
     <h1>Kamil Socha</h1>
-    <nav>
-        <a href="#about">About me</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </nav>
+    <nav aria-label="Primary navigation"></nav>
 </header>
 
 <section id="about">
-    <h2>About me</h2>
-    <p class="highlight">
-        Computer science student with experience in C#, C++, Lua, and Python.<br>
-        Exploring programming since I was 12.<br>
-        In my free time, I enjoy playing chess, following e-sports, and exploring astronomy 🪐.
-    </p>
+    <h2></h2>
+    <p id="about-text" class="highlight"></p>
 </section>
 
-
 <section id="projects">
-    <h2>Projects</h2>
-    <div class="project" onclick="toggleProject('proj1')">Gothic Online MMORPG gamemode</div>
-    <div id="proj1" class="project-content">
-        <iframe src="project1.html" frameborder="0"></iframe>
-    </div>
-
-    <div class="project" onclick="toggleProject('proj2')">Forum project</div>
-    <div id="proj2" class="project-content">
-        <iframe src="project2.html" frameborder="0"></iframe>
-    </div>
-
-    <div class="project" onclick="toggleProject('proj3')">DirectX Graphics engine</div>
-    <div id="proj3" class="project-content">
-        <iframe src="project3.html" frameborder="0"></iframe>
-    </div>
-
-    <div class="project" onclick="toggleProject('proj4')">Graph Algorithms Desktop app</div>
-    <div id="proj4" class="project-content">
-        <iframe src="project4.html" frameborder="0"></iframe>
-    </div>
-
-    <div class="project" onclick="toggleProject('proj5')">Console Chat app</div>
-    <div id="proj5" class="project-content">
-        <iframe src="project5.html" frameborder="0"></iframe>
-    </div>
+    <h2></h2>
+    <div class="project-grid" id="project-grid"></div>
 </section>
 
 <section id="contact">
-    <h2>Contact</h2>
-    <p class="highlight">E-mail: <a href="mailto:xkamilsocha@gmail.com">xkamilsocha@gmail.com</a></p>
+    <h2></h2>
+    <p id="contact-text" class="highlight"></p>
 </section>
 
 <footer>
-    <p>Made with ❤️ in Poland</p>
+    <p id="footer-text"></p>
 </footer>
+</main>
 
-<script>
-    function toggleProject(id) {
-        const el = document.getElementById(id);
-        if (el.style.display === 'block') {
-            el.style.display = 'none';
-        } else {
-            el.style.display = 'block';
-        }
-    }
-</script>
-
+<script src="js/data/en.js"></script>
+<script src="js/data/pl.js"></script>
+<script src="js/data/translations.js"></script>
+<script src="js/ui/lightbox.js"></script>
+<script src="js/utils/dom.js"></script>
+<script src="js/render.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
